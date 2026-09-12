@@ -1,24 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CategoryGrid, DiscoveryBands, EditorialStory, ProductRail, SocialProof } from "@/components/kira/sections";
+import { imagery, products } from "@/lib/catalog";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({ meta: [{ title: "Kira — Contemporary Indian Fashion" },{ name:"description",content:"Discover Kira's contemporary sarees, blouses and occasion wear, grounded in Indian craft."},{property:"og:title",content:"Kira — Contemporary Indian Fashion"},{property:"og:description",content:"Modern Indian silhouettes, shaped by craft."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}], links:[{rel:"canonical",href:"/"}] }),
+  component: Home,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+function Home(){return <main id="main-content"><section className="relative min-h-[72svh] overflow-hidden md:min-h-[calc(100svh-112px)]"><img src={imagery.hero} alt="Kira campaign featuring the Moonlit Garden saree" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[62%_center] md:object-center"/><div className="absolute inset-0 bg-gradient-to-r from-foreground/45 via-transparent to-transparent"/><div className="relative mx-auto flex min-h-[72svh] max-w-[1480px] items-end px-5 pb-12 md:min-h-[calc(100svh-112px)] md:items-center md:px-8 md:pb-0"><div className="max-w-xl text-background"><p className="text-xs font-bold uppercase tracking-[.2em]">The new heirlooms · Chapter one</p><h1 className="mt-4 font-display text-5xl leading-[.98] md:text-8xl">The art of<br/><em>being you</em></h1><p className="mt-5 max-w-md text-sm leading-6 text-background/85 md:text-base">Drapes with a quiet confidence. Crafted in India, styled for wherever your story takes you.</p><div className="mt-8 flex flex-wrap gap-3"><Button asChild className="h-12 rounded-none bg-background px-6 text-foreground hover:bg-background/90"><Link to="/collections/$slug" params={{slug:"new-arrivals"}}>Shop new arrivals <ArrowRight/></Link></Button><Button asChild variant="outline" className="h-12 rounded-none border-background bg-transparent px-6 text-background hover:bg-background hover:text-foreground"><Link to="/collections">Explore collection</Link></Button></div></div></div></section><CategoryGrid/><ProductRail title="New arrivals" items={products.filter(p=>p.badge==="NEW")}/><EditorialStory/><ProductRail title="Loved by you" items={products.filter(p=>p.rating>=4.8)}/><DiscoveryBands/><EditorialStory craft/><SocialProof/></main>}
