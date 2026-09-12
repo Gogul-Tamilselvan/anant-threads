@@ -29,7 +29,7 @@ export function CommerceProvider({ children }: { children: ReactNode }) {
   };
   const removeFromCart = (id: string) => setCart((current) => current.filter((line) => line.productId !== id));
   const updateQuantity = (id: string, quantity: number) => setCart((current) => quantity < 1 ? current.filter((line) => line.productId !== id) : current.map((line) => line.productId === id ? { ...line, quantity } : line));
-  const toggleWishlist = (product: Product) => { setWishlist((current) => current.includes(product.id) ? current.filter((id) => id !== product.id) : [...current, product.id]); toast(current => current, { id: `wish-${product.id}` }); };
+  const toggleWishlist = (product: Product) => { const adding = !wishlist.includes(product.id); setWishlist((current) => current.includes(product.id) ? current.filter((id) => id !== product.id) : [...current, product.id]); toast(adding ? `${product.name} saved to your wishlist` : `${product.name} removed from your wishlist`, { id: `wish-${product.id}` }); };
   const markViewed = (id: string) => setRecentlyViewed((current) => [id, ...current.filter((item) => item !== id)].slice(0, 6));
   const value = useMemo(() => ({ cart, wishlist, recentlyViewed, cartOpen, setCartOpen, addToCart, removeFromCart, updateQuantity, toggleWishlist, markViewed, cartCount: cart.reduce((sum, line) => sum + line.quantity, 0), subtotal: cart.reduce((sum, line) => sum + (products.find((p) => p.id === line.productId)?.price ?? 0) * line.quantity, 0) }), [cart, wishlist, recentlyViewed, cartOpen]);
   return <CommerceContext.Provider value={value}>{children}</CommerceContext.Provider>;

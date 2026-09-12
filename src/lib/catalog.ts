@@ -11,7 +11,7 @@ export const imagery = { hero, indigo, rangrez, chandni, terracotta, blouse, acc
 
 export type Product = {
   id: string; slug: string; name: string; category: string; collection: string; fabric: string;
-  colour: string; price: number; mrp: number; rating: number; reviews: number; badge?: string;
+  colour: string; price: number; mrp: number; rating: number; reviews: number; badge: string | undefined;
   image: string; hoverImage: string; description: string; sizes: string[]; stock: number; sku: string;
 };
 
